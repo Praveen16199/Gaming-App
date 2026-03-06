@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express Rail - Premium Train Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Intro Screen -->
+        <div id="intro-screen" class="screen">
+            <div class="overlay"></div>
+            <div class="content">
+                <div class="logo-container">
+                    <h1 class="logo-text">EXPRESS<span>RAIL</span></h1>
+                    <div class="train-animation-mini">
+                        <div class="track"></div>
+                        <div class="mini-train"></div>
+                    </div>
+                </div>
+                <p class="tagline">Experience the ultimate rail journey.</p>
+                <button id="start-btn" class="premium-btn">START JOURNEY</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div id="game-hud">
+                <div class="hud-item glass">
+                    <span class="label">STATUS</span>
+                    <span id="speed-val" class="value">STATIONARY</span>
+                </div>
+                <div class="hud-item glass">
+                    <span class="label">NEXT STATION</span>
+                    <span id="station-val" class="value">CENTRAL DEPOT</span>
+                </div>
+                <div id="countdown-container" class="hud-item glass hidden">
+                    <span class="label">DEPARTING IN</span>
+                    <span id="countdown-val" class="value">5s</span>
+                </div>
+                <div class="hud-item glass signal-status clickable" id="signal-toggle-btn">
+                    <div id="signal-light" class="signal green"></div>
+                    <span id="signal-text" class="value">PROCEED</span>
+                </div>
+            </div>
+
+            <div id="notification-banner" class="glass hidden">
+                <span id="notif-text">APPROACHING STATION</span>
+            </div>
+
+            <div id="world-container">
+                <div id="scenery-layer" class="parallax"></div>
+
+                <!-- Multiple Background Tracks for continuous traffic -->
+                <div class="bg-tracks-container">
+                    <div class="bg-track-row" id="track-row-1">
+                        <div class="bg-track-line"></div>
+                        <div class="bg-train-system" data-track="1"></div>
+                    </div>
+                    <div class="bg-track-row" id="track-row-2">
+                        <div class="bg-track-line"></div>
+                        <div class="bg-train-system" data-track="2"></div>
+                    </div>
+                </div>
+
+                <!-- Main Track -->
+                <div id="main-track-container">
+                    <div id="track-layer"></div>
+                    <div id="train-container">
+                        <div class="train-body">
+                            <div class="cabin"></div>
+                            <div class="coach"></div>
+                            <div class="coach"></div>
+                            <div class="wheels">
+                                <div class="wheel"></div>
+                                <div class="wheel"></div>
+                                <div class="wheel"></div>
+                                <div class="wheel"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="controls-container">
+                <button id="action-btn" class="control-btn glass">ACCELERATE</button>
+                <div class="control-hint">PRESS [H] FOR HORN</div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen hidden">
+            <div class="glass card">
+                <h2 id="result-title">JOURNEY COMPLETE</h2>
+                <p id="result-msg">You've successfully reached Central Depot.</p>
+                <button class="premium-btn restart-btn">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+
+</html>

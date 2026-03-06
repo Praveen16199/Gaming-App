@@ -1,0 +1,547 @@
+:root {
+    --primary: #00f2fe;
+    --secondary: #4facfe;
+    --accent: #ff007b;
+    --bg-dark: #0a0e17;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --text-main: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.6);
+    --success: #00ff88;
+    --danger: #ff3366;
+    --warning: #ffcc00;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#app {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+}
+
+.screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.05);
+}
+
+/* Glassmorphism */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Intro Screen */
+#intro-screen {
+    background: linear-gradient(45deg, #0f172a, #1e1b4b);
+    flex-direction: column;
+    text-align: center;
+}
+
+.content {
+    z-index: 2;
+    animation: fadeIn 1.2s ease-out;
+}
+
+.logo-text {
+    font-size: 5rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.logo-text span {
+    font-weight: 300;
+    opacity: 0.8;
+}
+
+.tagline {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    margin-bottom: 3rem;
+    letter-spacing: 2px;
+}
+
+/* Premium Button */
+.premium-btn {
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    border: none;
+    padding: 1.2rem 3.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #000;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+    letter-spacing: 1px;
+}
+
+.premium-btn:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 242, 254, 0.6);
+}
+
+.premium-btn:active {
+    transform: translateY(0);
+}
+
+/* Train Animation Mini */
+.train-animation-mini {
+    height: 40px;
+    width: 200px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.track {
+    position: absolute;
+    bottom: 5px;
+    width: 100%;
+    height: 2px;
+    background: var(--glass-border);
+}
+
+.mini-train {
+    position: absolute;
+    bottom: 7px;
+    left: -50px;
+    width: 40px;
+    height: 12px;
+    background: var(--primary);
+    border-radius: 2px 8px 2px 2px;
+    animation: trainPass 3s infinite linear;
+}
+
+@keyframes trainPass {
+    0% {
+        left: -50px;
+    }
+
+    100% {
+        left: 210px;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Game Interface */
+#game-hud {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    right: 2rem;
+    display: flex;
+    justify-content: space-between;
+    z-index: 20;
+}
+
+.hud-item {
+    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+}
+
+.hud-item .label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+.hud-item .value {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+#countdown-container {
+    border-color: var(--warning);
+    animation: countdownPulse 1s infinite alternate;
+}
+
+#countdown-val {
+    color: var(--warning);
+}
+
+@keyframes countdownPulse {
+    from {
+        box-shadow: 0 0 5px rgba(255, 204, 0, 0.2);
+    }
+
+    to {
+        box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+    }
+}
+
+.signal {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 10px;
+    box-shadow: 0 0 15px currentColor;
+    transition: all 0.3s ease;
+}
+
+.clickable {
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.clickable:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.clickable:active {
+    transform: translateY(0);
+}
+
+.signal.green {
+    background: var(--success);
+    color: var(--success);
+}
+
+.signal.red {
+    background: var(--danger);
+    color: var(--danger);
+}
+
+.signal.yellow {
+    background: var(--warning);
+    color: var(--warning);
+}
+
+/* Notification Banner */
+#notification-banner {
+    position: absolute;
+    top: 10rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1.5rem 3rem;
+    z-index: 25;
+    text-align: center;
+    border: 2px solid var(--primary);
+    animation: pulsate 2s infinite;
+}
+
+#notif-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+@keyframes pulsate {
+    0% {
+        box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(0, 242, 254, 0.6);
+    }
+
+    100% {
+        box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+    }
+}
+
+/* World Layout */
+#world-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: linear-gradient(180deg, #1a2a6c, #b21f1f, #fdbb2d);
+    overflow: hidden;
+}
+
+#main-track-container {
+    position: absolute;
+    bottom: 20%;
+    width: 100%;
+    height: 60px;
+    z-index: 20;
+}
+
+#track-layer {
+    position: absolute;
+    bottom: 5px;
+    width: 300%;
+    height: 12px;
+    background: repeating-linear-gradient(90deg, #555 0px, #555 15px, transparent 15px, transparent 45px);
+    border-top: 2px solid #666;
+    border-bottom: 4px solid #111;
+}
+
+#train-container {
+    position: absolute;
+    bottom: 15px;
+    left: 10%;
+    z-index: 25;
+}
+
+.train-body {
+    display: flex;
+    align-items: flex-end;
+}
+
+.cabin {
+    width: 60px;
+    height: 40px;
+    background: #333;
+    border-radius: 10px 20px 0 0;
+    position: relative;
+}
+
+.cabin::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 15px;
+    height: 15px;
+    background: var(--primary);
+    opacity: 0.3;
+    border-radius: 4px;
+}
+
+.coach {
+    width: 80px;
+    height: 35px;
+    background: #444;
+    margin-left: 4px;
+    border-radius: 4px;
+}
+
+.wheels {
+    position: absolute;
+    bottom: -8px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.wheel {
+    width: 12px;
+    height: 12px;
+    background: #111;
+    border-radius: 50%;
+    border: 2px solid #555;
+}
+
+/* Controls */
+#controls-container {
+    position: absolute;
+    bottom: 3rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 30;
+}
+
+.control-btn {
+    padding: 1.5rem 4rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.control-hint {
+    position: absolute;
+    bottom: -1.5rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+
+.horn-active {
+    animation: hornPulse 0.1s infinite alternate;
+}
+
+@keyframes hornPulse {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.05);
+    }
+}
+
+/* Animation Classes */
+.hidden {
+    display: none !important;
+}
+
+/* Background Tracks & Trains */
+.bg-tracks-container {
+    position: absolute;
+    bottom: 30%;
+    width: 100%;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    z-index: 5;
+}
+
+.bg-track-row {
+    position: relative;
+    width: 100%;
+    height: 20px;
+}
+
+.bg-track-line {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, #222 0px, #222 10px, transparent 10px, transparent 40px);
+    opacity: 0.3;
+}
+
+.bg-train-system {
+    position: absolute;
+    bottom: 4px;
+    width: 100%;
+    height: 30px;
+    overflow: visible;
+}
+
+.bg-train {
+    position: absolute;
+    top: 0;
+    left: -300px;
+    display: flex;
+    align-items: flex-end;
+    transform: scale(0.6);
+    opacity: 0.7;
+}
+
+.bg-train.reversed {
+    left: auto;
+    right: -300px;
+}
+
+.bg-train .car {
+    height: 25px;
+    background: #444;
+    margin: 0 1px;
+    border-radius: 2px;
+}
+
+.bg-train .loco {
+    width: 40px;
+    border-radius: 4px 10px 2px 2px;
+}
+
+.bg-train .coach {
+    width: 60px;
+}
+
+/* Animations */
+@keyframes bgTrainForward {
+    from {
+        transform: translateX(-100px) scale(0.6);
+    }
+
+    to {
+        transform: translateX(calc(100vw + 400px)) scale(0.6);
+    }
+}
+
+@keyframes bgTrainReverse {
+    from {
+        transform: translateX(100px) scale(0.6);
+    }
+
+    to {
+        transform: translateX(calc(-100vw - 400px)) scale(0.6);
+    }
+}
+
+.moving-bg {
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+.moving .wheel {
+    animation: spin 0.3s infinite linear;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulsate {
+    0% {
+        filter: brightness(1) drop-shadow(0 0 5px var(--primary));
+    }
+
+    50% {
+        filter: brightness(1.2) drop-shadow(0 0 15px var(--primary));
+    }
+
+    100% {
+        filter: brightness(1) drop-shadow(0 0 5px var(--primary));
+    }
+}
